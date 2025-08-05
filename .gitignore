@@ -1,13 +1,29 @@
- 
-# IDE files
-.project
-.classpath
-.settings/
-
-# Compiled classes
-**/*.class
-bin/
-build/
-
-# Gradle-specific
+# Gradle files
 .gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE settings
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse settings
+*.classpath
+*.project
+*.settings/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Java compile output
+*.class
+
+# Local databases or temp files
+localDb/
+

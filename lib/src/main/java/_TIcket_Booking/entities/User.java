@@ -6,7 +6,7 @@ public class User {
 	private String password;
 	private String hashPassword;
 	private List<Ticket> ticketsBooked;
-	private String userId;
+	 
 	
 	
 	public User(String name ,String password, String hashPassword , List<Ticket> ticketsBooked, String userId) {

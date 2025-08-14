@@ -4,7 +4,7 @@ import java.util.*;
 public class Train {
 	private String trainId;
 	private String trainNo;
-	private List<List<Integers>> seats;
+	private List<List<Integer>> seats;
 	private Map<String,String> stationTimes;
 	private List<String> stations;
 	
@@ -13,7 +13,7 @@ public class Train {
 	public Train(String trainId, String trainNo, List<List<Integer>> seats, Map<String,String> stationTimes, List<String> stations) {
 		this.trainId=trainId;
 		this.trainNo=trainNo;
-		this.seats=seats;
+		//this.seats=seats;
 		this.stationTimes=stationTimes;
 		this.stations=stations;
 	}
@@ -24,6 +24,20 @@ public class Train {
 	
 	public String getTrainNo() {
 		return trainNo;
+	}
+
+	public String getTrainId() {
+		return trainId;
+		
+	}
+
+	
+	public Map<String, String> getStationTimes() {
+		return stationTimes;
+	}
+
+	public List<List<Integer>> getSeats(){
+		return seats;
 	}
 	
 	public void setTrainNo(String trainNo) {

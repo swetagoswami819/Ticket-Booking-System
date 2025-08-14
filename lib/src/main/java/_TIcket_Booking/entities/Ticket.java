@@ -1,13 +1,14 @@
 package _TIcket_Booking.entities;
-import java.util.*;
 
 public class Ticket {
 	private String ticketId;
 	private String userId;
 	private String source;
 	private String Destination;
-	private Date dateOfTravel;
+	private String dateOfTravel;
 	private Train train;
+	
+
 	
 	public Ticket() {}
 	
@@ -22,7 +23,7 @@ public class Ticket {
 
 	
 	public String getTicketInfo() {
-		return String.format("Ticket ID : %s belongs to User %s from %s to %s on %s",ticketId, userId, source, destination ,dateOfTravel);
+		return String.format("Ticket ID : %s belongs to User %s from %s to %s on %s",ticketId, userId, source, Destination ,dateOfTravel);
 		
 	}
 	
@@ -30,7 +31,7 @@ public class Ticket {
 		return ticketId;
 	}
 	
-	public void setTicketId(string ticketId) {
+	public void setTicketId(String ticketId) {
 		this.ticketId=ticketId;
 		
 	}
@@ -44,17 +45,17 @@ public class Ticket {
 	}
 	
 	public String getDestination() {
-		return destination;
+		return Destination;
 	}
 	
 	public String getDateOfTravel() {
-		return DateOfTravel;
+		return dateOfTravel;
 	}
 	
 	public Train getTrain() {
 		return train;
 	}
-	
+
 	public void setSource(String source) {
 		this.source=source;
 	}

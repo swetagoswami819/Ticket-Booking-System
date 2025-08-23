@@ -1,6 +1,8 @@
 package _TIcket_Booking.entities;
 import java.util.*;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Train {
 	private String trainId;
 	private String trainNo;
@@ -13,7 +15,7 @@ public class Train {
 	public Train(String trainId, String trainNo, List<List<Integer>> seats, Map<String,String> stationTimes, List<String> stations) {
 		this.trainId=trainId;
 		this.trainNo=trainNo;
-		//this.seats=seats;
+		this.seats=seats;
 		this.stationTimes=stationTimes;
 		this.stations=stations;
 	}
@@ -51,6 +53,10 @@ public class Train {
 	
 	public void setStationsTimes(Map<String , String >stationTimes) {
 		this.stationTimes=stationTimes;
+	}
+
+	public void setSeats(List<List<Integer>> seats){
+		this.seats=seats;
 	}
 	
 	public void setStations(List<String> stations) {

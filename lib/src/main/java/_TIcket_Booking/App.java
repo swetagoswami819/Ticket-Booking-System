@@ -2,7 +2,6 @@ package _TIcket_Booking;
 
 import java.io.IOException;
 import java.util.*;
-import java.util.ArrayList;
 
 import _TIcket_Booking.entities.*;
 
@@ -23,9 +22,12 @@ public class App {
 		} catch (IOException e) {
 			System.out.println(e);
 			System.out.println("There is something Wrong");
+			sc.close();
 			return;
 
 		}
+		
+		Train trainSelectedForBooking = null;
 		while (option != 7) {
 			System.out.println("Choose Option");
 			System.out.println("1.Sign Up");
@@ -59,7 +61,13 @@ public class App {
 							UUID.randomUUID().toString());
 					try {
 						userBookingService = new UserBookingService(userToLogin);
+						if (userBookingService.loginUser()) {
+							System.out.println("Login successful!");
+						} else {
+							System.out.println("Login failed! Username or password incorrect.");
+						}
 					} catch (Exception e) {
+						System.out.println("Error during login: " + e.getMessage());
 						return;
 					}
 					break;
@@ -75,6 +83,11 @@ public class App {
 					System.out.println("Type your destination station");
 					String dest = sc.next();
 					List<Train> trains = userBookingService.getTrains(source, dest);
+					
+					if (trains == null || trains.isEmpty()) {
+    System.out.println("No trains found for the given source and destination.");
+    break;
+}
 					int index = 1;
 					for (Train t : trains) {
 						System.out.println(index + " Train Id : " + t.getTrainId());
@@ -85,7 +98,7 @@ public class App {
 
 					}
 					System.out.println("Select a train by typing 1,2,3...");
-					Train trainSelectedForBooking = trains.get(sc.nextInt());
+					trainSelectedForBooking = trains.get(sc.nextInt());
 					break;
 
 				case 5:
@@ -111,12 +124,24 @@ public class App {
 					}
 					break;
 
+				case 6:
+					System.out.println("Cancelling your Booking");
+					if(userBookingService.cancelBooking(trainSelectedForBooking)){
+						System.out.println("Cancelled Successfully");
+					}
+					else{
+						System.out.println("Can't Cancel your Booking");
+					}
+					break;
+
 				default:
 					break;
 
 			}
+		
 		}
 
+		  	sc.close();
 	}
 
 }

@@ -1,5 +1,4 @@
 [
-
    {
    "train_id" : "bacs",
    "train_no" : "12345",
@@ -13,18 +12,14 @@
    "bangalore" :"13:50:00",
    "jaipur" : "13:50:00",
    "delhi" : "13:50:00"
-   
    },
    "stations" : [
       "bangalore",
       "jaipur",
       "delhi"
-   
    ]
    },
-   
-   
-   { 
+   {
    "train_id" : "bacs",
    "train_no" : "12345",
    "seats" : [
@@ -37,14 +32,11 @@
    "bangalore" :"13:50:00",
    "jaipur" : "13:50:00",
    "delhi" : "13:50:00"
-   
    },
    "stations" : [
       "bangalore",
       "jaipur",
       "delhi"
-   
    ]
    }
-      
 ]

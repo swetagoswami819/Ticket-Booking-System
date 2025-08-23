@@ -1,5 +1,8 @@
 package _TIcket_Booking.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Ticket {
 	private String ticketId;
 	private String userId;
@@ -7,7 +10,7 @@ public class Ticket {
 	private String Destination;
 	private String dateOfTravel;
 	private Train train;
-	
+
 
 	
 	public Ticket() {}

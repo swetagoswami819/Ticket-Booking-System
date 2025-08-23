@@ -15,8 +15,10 @@ import _TIcket_Booking.entities.User;
 
 
 
+
 public class UserBookingService{
 	private User user;
+	
 	
 	private List<User> userList;
 	
@@ -26,16 +28,16 @@ public class UserBookingService{
 	
 	
 	
-	private static final String USERS_PATH = "../localDb/users.json";
+	private static final String USERS_PATH = "c:/Users/Giriraj/OneDrive/Desktop/TIcket_Booking/lib/src/main/java/_TIcket_Booking/localDb/users.json";
 	
 	//constructor--
 	public UserBookingService(User user) throws IOException {
 		this.user=user;
-		loadUsers();
+		this.userList = loadUsers();
 	}
 
 	public UserBookingService() throws IOException {
-			loadUsers();
+			this.userList = loadUsers();
 	}
 
 	public List<User> loadUsers() throws IOException{
@@ -84,6 +86,7 @@ public class UserBookingService{
     public List<List<Integer>> fetchSeats(Train train){
             return train.getSeats();
     }
+
 	//serialize the data of user from list to json format--
 	public void saveUserListToFile() throws IOException {
 		File usersFile = new File(USERS_PATH);
@@ -97,12 +100,13 @@ public class UserBookingService{
    //Book the seat in a train
     public Boolean bookTrainSeat(Train train , int row, int col){
 		try{
+			TrainService trainService = new TrainService();
 			List<List<Integer>>seats=train.getSeats();
 			if(row>=0 && row<seats.size() && col>0 && col<seats.get(row).size()){
 				if(seats.get(row).get(col)==0){
 					seats.get(row).set(col,1);
-					train.setSeats(col);
-					train.addTrain(train);
+					//trainService.setSeats(col);
+					trainService.addTrain(train);
 					return true; //Booked successfully
 				}
 				else{
@@ -118,5 +122,32 @@ public class UserBookingService{
 		    return Boolean.FALSE;  //Exception 
 	    }
    }
+
+
+    public boolean cancelBooking(Train train){
+    Scanner sc= new Scanner(System.in);
+    System.out.println("Enter the ticket Id to cancel your booking");
+    String ticketid=sc.next();
+	sc.close();
+
+
+    if(ticketid==null || ticketid.isEmpty()){
+        System.out.println("Invalid Ticket Id");
+        return Boolean.FALSE;
+    }
+    String finalTicketId= ticketid;
+    boolean removed= user.getTicketsBooked().removeIf(ticket->ticket.getTicketId().equalsIgnoreCase(finalTicketId));
+
+
+    if(removed){
+        System.out.println("Booking Cancelled Successfully");
+        return Boolean.TRUE;
+    }
+    else{
+        System.out.println("Can't Cancel your Booking");
+        return Boolean.FALSE;
+    }
+	
+  }
 
 }

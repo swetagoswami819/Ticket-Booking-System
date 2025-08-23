@@ -22,7 +22,7 @@ public class TrainService {
 		objectMapper.writeValue(trainsFile,trainList);
 	}
 
-     public List<Train> searchtrains(String source , String destination){
+    public List<Train> searchtrains(String source , String destination){
          
 		return trainList.stream().filter(train -> validTrain(train,source,destination)).collect(Collectors.toList());	
 	}

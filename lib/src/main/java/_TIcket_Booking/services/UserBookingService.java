@@ -80,17 +80,10 @@ public class UserBookingService{
 		
 	}
 
-	public List<List<Integer>> fetchSeats(Train selectedTrain){
-		try{
-			TrainService trainService = new TrainService();
-			return trainService.getSeats(selectedTrain);
-
-		}
-		catch(Exception e){
-			System.out.println("There is something wrong!");
-		}
-	}
-
+   	//fetch the seats of the train selected by user--
+    public List<List<Integer>> fetchSeats(Train train){
+            return train.getSeats();
+    }
 	//serialize the data of user from list to json format--
 	public void saveUserListToFile() throws IOException {
 		File usersFile = new File(USERS_PATH);
@@ -101,6 +94,29 @@ public class UserBookingService{
 		user.printTicket();
 	}
 
-	
+   //Book the seat in a train
+    public Boolean bookTrainSeat(Train train , int row, int col){
+		try{
+			List<List<Integer>>seats=train.getSeats();
+			if(row>=0 && row<seats.size() && col>0 && col<seats.get(row).size()){
+				if(seats.get(row).get(col)==0){
+					seats.get(row).set(col,1);
+					train.setSeats(col);
+					train.addTrain(train);
+					return true; //Booked successfully
+				}
+				else{
+					return false; //Already Booked
+				}
+		
+			}
+			else{
+				return false; //Invalid row or column
+			}
+	    }
+	    catch(IOException e){
+		    return Boolean.FALSE;  //Exception 
+	    }
+   }
 
 }

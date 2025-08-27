@@ -8,6 +8,7 @@ import _TIcket_Booking.entities.*;
 import _TIcket_Booking.services.UserBookingService;
 import _TIcket_Booking.util.UserServiceUtil;
 
+
 public class App {
 	public static void main(String[] args) {
 
@@ -26,8 +27,13 @@ public class App {
 			return;
 
 		}
-		
+
 		Train trainSelectedForBooking = null;
+		String source=null;
+		String dest=null;
+		String userId=null;
+		String dateOfTravel="2023-10-10"; //hardcoded for now
+
 		while (option != 7) {
 			System.out.println("Choose Option");
 			System.out.println("1.Sign Up");
@@ -44,10 +50,10 @@ public class App {
 					String nameToSignUp = sc.next();
 					System.out.println("Enter the password to SignUp");
 					String passwordToSignup = sc.next();
-
+                    userId=UUID.randomUUID().toString();
+                
 					User userToSignUp = new User(nameToSignUp, passwordToSignup,
-							UserServiceUtil.hashPassword(passwordToSignup), new ArrayList<>(),
-							UUID.randomUUID().toString());
+							UserServiceUtil.hashPassword(passwordToSignup), new ArrayList<>(),userId);
 					userBookingService.signUp(userToSignUp);
 					break;
 
@@ -79,21 +85,38 @@ public class App {
 
 				case 4:
 					System.out.println("Type your source station");
-					String source = sc.next();
+					source = sc.next();
 					System.out.println("Type your destination station");
-					String dest = sc.next();
+					dest = sc.next();
 					List<Train> trains = userBookingService.getTrains(source, dest);
-					
+
 					if (trains == null || trains.isEmpty()) {
-    System.out.println("No trains found for the given source and destination.");
-    break;
-}
+						System.out.println("No trains found for the given source and destination.");
+						break;
+					}
 					int index = 1;
 					for (Train t : trains) {
 						System.out.println(index + " Train Id : " + t.getTrainId());
+						String sourceLower = source.toLowerCase();
+						String destLower = dest.toLowerCase();
+
+						boolean printStations = false;
 						for (Map.Entry<String, String> entry : t.getStationTimes().entrySet()) {
-							System.out.println("station " + entry.getKey() + " time: " + entry.getValue());
+							String station = entry.getKey().toLowerCase();
+
+							if (station.equals(sourceLower)) {
+								printStations = true; // start printing from source
+							}
+
+							if (printStations) {
+								System.out.println("station " + entry.getKey() + " time: " + entry.getValue());
+							}
+
+							if (station.equals(destLower)) {
+								break; // stop printing at destination
+							}
 						}
+
 						index++;
 
 					}
@@ -106,7 +129,7 @@ public class App {
 					List<List<Integer>> seats = userBookingService.fetchSeats(trainSelectedForBooking);
 					for (List<Integer> row : seats) {
 						for (Integer val : row) {
-							System.out.println(val + " ");
+							System.out.print(val + " ");
 						}
 						System.out.println();
 					}
@@ -119,6 +142,13 @@ public class App {
 					Boolean booked = userBookingService.bookTrainSeat(trainSelectedForBooking, row, col);
 					if (booked.equals(Boolean.TRUE)) {
 						System.out.println("Booked! Enjoy your Journey");
+						String ticketId = UUID.randomUUID().toString();
+                        System.out.println("Your Ticket ID: " + ticketId);
+						System.out.println("hello");
+						userBookingService.addTicket(ticketId, userId, source, dest, dateOfTravel, trainSelectedForBooking);
+
+
+						
 					} else {
 						System.out.println("Can't book this Seat");
 					}
@@ -126,10 +156,9 @@ public class App {
 
 				case 6:
 					System.out.println("Cancelling your Booking");
-					if(userBookingService.cancelBooking(trainSelectedForBooking)){
+					if (userBookingService.cancelBooking(trainSelectedForBooking)) {
 						System.out.println("Cancelled Successfully");
-					}
-					else{
+					} else {
 						System.out.println("Can't Cancel your Booking");
 					}
 					break;
@@ -138,10 +167,10 @@ public class App {
 					break;
 
 			}
-		
+
 		}
 
-		  	sc.close();
+		sc.close();
 	}
 
 }

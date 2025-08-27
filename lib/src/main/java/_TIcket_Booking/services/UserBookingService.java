@@ -10,17 +10,21 @@ import java.util.*;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import _TIcket_Booking.entities.Ticket;
 import _TIcket_Booking.entities.Train;
 import _TIcket_Booking.entities.User;
 
 
 
 
+
 public class UserBookingService{
 	private User user;
+
 	
 	
 	private List<User> userList;
+	 
 	
 	
 	//to map the user and de-serialized it
@@ -59,6 +63,7 @@ public class UserBookingService{
 	
 	//signup method--
 	public  Boolean signUp(User user1) {
+		 
 		try {
 			userList.add(user1);
 			saveUserListToFile();
@@ -90,6 +95,7 @@ public class UserBookingService{
 	//serialize the data of user from list to json format--
 	public void saveUserListToFile() throws IOException {
 		File usersFile = new File(USERS_PATH);
+		
 		objectMapper.writeValue(usersFile,userList);
 	}
 
@@ -123,9 +129,9 @@ public class UserBookingService{
 	    }
    }
 
-
     public boolean cancelBooking(Train train){
     Scanner sc= new Scanner(System.in);
+	
     System.out.println("Enter the ticket Id to cancel your booking");
     String ticketid=sc.next();
 	sc.close();
@@ -149,5 +155,39 @@ public class UserBookingService{
     }
 	
   }
+
+
+   public void addTicket( String ticketId,String userId, String source, String destination, String dateOfTravel, Train train) {
+    boolean added = false;
+
+    for (User u : userList) {
+        if (u.getUserId().equals(userId)) {   // ✅ direct match
+            Ticket ticket = new Ticket(
+                ticketId,
+                u.getUserId(),
+                source,
+                destination,
+                dateOfTravel,
+                train
+            );
+            u.getTicketsBooked().add(ticket);
+            System.out.println("✅ Ticket added for " + u.getName() + ", total tickets: " + u.getTicketsBooked().size());
+            added = true;
+            break;
+        }
+    }
+
+    if (!added) {
+        System.out.println("❌ User not found: " + userId);
+    }
+
+    try {
+        saveUserListToFile();
+        System.out.println("User list saved ✅");
+    } catch (IOException e) {
+        System.out.println("❌ Error while saving: " + e.getMessage());
+    }
+}
+
 
 }

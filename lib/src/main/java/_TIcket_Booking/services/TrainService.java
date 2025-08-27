@@ -8,7 +8,7 @@ import java.util.OptionalInt;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 
@@ -16,12 +16,22 @@ import _TIcket_Booking.entities.Train;
 
 
 public class TrainService {
+    
     private List<Train> trainList;
 
-    private  ObjectMapper objectMapper = new  ObjectMapper();
-	private static final String TRAINS_PATH = "../localDb/trains.json";
+       private  ObjectMapper objectMapper = new  ObjectMapper();
+	   private static final String TRAINS_PATH = "c:/Users/Giriraj/OneDrive/Desktop/TIcket_Booking/lib/src/main/java/_TIcket_Booking/localDb/trains.json";
 
-	
+    public TrainService() throws IOException {
+        this.trainList = loadTrainsFromFile();
+    }
+
+    public List<Train> loadTrainsFromFile() throws IOException {
+        File trainsFile = new File(TRAINS_PATH);
+        return objectMapper.readValue(trainsFile, objectMapper.getTypeFactory().constructCollectionType(List.class, Train.class));
+    }
+
+ 
 	public void saveTrainListToFile(List<Train> trainList) throws IOException {
 		File trainsFile = new File(TRAINS_PATH);
 		objectMapper.writeValue(trainsFile,trainList);

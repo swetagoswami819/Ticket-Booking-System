@@ -1,10 +1,14 @@
 package _TIcket_Booking.entities;
 import java.util.*;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Train {
+	 
+	@JsonProperty("train_id")
 	private String trainId;
+	@JsonProperty("train_no")
 	private String trainNo;
 	private List<List<Integer>> seats;
 	private Map<String,String> stationTimes;
